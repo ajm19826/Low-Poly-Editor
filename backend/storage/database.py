@@ -22,6 +22,57 @@ def initialize_database() -> None:
             created_at TEXT NOT NULL,
             updated_at TEXT NOT NULL
         )''')
+        connection.execute('''CREATE TABLE IF NOT EXISTS production_history (
+            id TEXT PRIMARY KEY,
+            project_id TEXT NOT NULL,
+            topic TEXT NOT NULL,
+            script_text TEXT NOT NULL,
+            storyboard_text TEXT NOT NULL,
+            evaluation TEXT NOT NULL DEFAULT '{}',
+            output_path TEXT NOT NULL DEFAULT '',
+            created_at TEXT NOT NULL
+        )''')
+        connection.execute('''CREATE TABLE IF NOT EXISTS test_cycles (
+            id TEXT PRIMARY KEY,
+            objective TEXT NOT NULL,
+            status TEXT NOT NULL,
+            result TEXT NOT NULL DEFAULT '{}',
+            created_at TEXT NOT NULL
+        )''')
+        connection.execute('''CREATE TABLE IF NOT EXISTS production_batches (
+            id TEXT PRIMARY KEY,
+            status TEXT NOT NULL,
+            data TEXT NOT NULL DEFAULT '{}',
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        )''')
+        connection.execute('''CREATE TABLE IF NOT EXISTS production_jobs (
+            id TEXT PRIMARY KEY,
+            batch_id TEXT NOT NULL,
+            project_id TEXT NOT NULL,
+            topic TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'queued',
+            stage TEXT NOT NULL DEFAULT 'queued',
+            progress INTEGER NOT NULL DEFAULT 0,
+            attempts INTEGER NOT NULL DEFAULT 0,
+            result TEXT NOT NULL DEFAULT '{}',
+            error TEXT NOT NULL DEFAULT '',
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        )''')
+        connection.execute('''CREATE TABLE IF NOT EXISTS publishing_schedule (
+            id TEXT PRIMARY KEY,
+            batch_id TEXT NOT NULL,
+            project_id TEXT NOT NULL,
+            local_datetime TEXT NOT NULL,
+            timezone TEXT NOT NULL,
+            approval_required INTEGER NOT NULL DEFAULT 1,
+            approved INTEGER NOT NULL DEFAULT 0,
+            status TEXT NOT NULL DEFAULT 'planned',
+            youtube_video_id TEXT NOT NULL DEFAULT '',
+            upload_error TEXT NOT NULL DEFAULT '',
+            updated_at TEXT NOT NULL
+        )''')
 
 
 @contextmanager

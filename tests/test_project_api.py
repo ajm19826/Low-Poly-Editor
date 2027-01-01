@@ -39,5 +39,5 @@ def test_limited_director_creates_valid_scene_plan(tmp_path):
     plan = generated.json()['data']
     assert plan['mode'] == 'limited_local'
     assert len(plan['characters']) >= 3
-    assert len(plan['scenes']) == 3
+    assert len(plan['scenes']) == 12
     assert all(scene['duration'] > 0 for scene in plan['scenes'])

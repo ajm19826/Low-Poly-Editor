@@ -1,0 +1,9 @@
+{
+  "model": "lowpoly-script-ngram-v1",
+  "training_method": "count-based unigram-to-bigram checkpoint",
+  "minimum_examples": 1,
+  "base_model": "none",
+  "hardware": "CPU",
+  "status": "implemented-not-production-model-trained",
+  "checkpoint_policy": "never overwrite a higher-numbered validated checkpoint"
+}

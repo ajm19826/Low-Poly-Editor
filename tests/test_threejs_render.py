@@ -27,16 +27,17 @@ def test_benchmark_video_is_real_30_fps_1280x720_mp4():
     assert '"nb_read_frames": "900"' in text
 
 
-def test_youtube_short_67_character_and_audio_design():
+def test_generic_threejs_character_and_audio_design():
     source = (ROOT / 'frontend' / 'src' / 'render3d.ts').read_text(encoding='utf-8')
     script = (ROOT / 'backend' / 'rendering' / 'worker.py').read_text(encoding='utf-8')
-    assert "#ff3b30" in source
-    assert "shirtNumber" in source
-    assert "67" in source
+    assert "makeCharacter" in source
+    assert "leftArm" in source and "rightArm" in source
+    assert "leftLeg" in source and "rightLeg" in source
+    assert "makeHallway" in source
+    assert "67" not in script
     assert "width: 1080, height: 1920" in (ROOT / 'frontend' / 'scripts' / 'render-three.cjs').read_text(encoding='utf-8')
     assert "1080x1920" in script
-    assert "aevalsrc" in script
-    assert "character_tts_and_generated_music" in script
+    assert "plan_dialogue_tts_and_generated_music" in script
 
 
 def test_final_short_contains_stereo_audio_and_character_mixing():
@@ -45,4 +46,35 @@ def test_final_short_contains_stereo_audio_and_character_mixing():
     assert "channel_layouts=stereo" in worker
     assert "concat=n=" in worker
     assert "loudnorm=I=-10" in worker
-    assert "aevalsrc" in worker
+    assert "generate_music" in worker
+
+
+def test_render_worker_invalidates_stale_frame_cache():
+    worker = (ROOT / 'backend' / 'rendering' / 'worker.py').read_text(encoding='utf-8')
+    assert "stale_frame.unlink(missing_ok=True)" in worker
+
+
+def test_reference_quality_environment_and_character_details():
+    source = (ROOT / 'frontend' / 'src' / 'render3d.ts').read_text(encoding='utf-8')
+    assert "residential_neighborhood" in source
+    assert "skyCanvas" in source
+    assert "road" in source
+    assert "streetlights" in source or "ffd75a" in source
+    assert "house" in source
+    assert "ConeGeometry" in source
+    assert "canvas" in source
+
+
+def test_phase12_articulated_rig_and_story_props():
+    source = (ROOT / 'frontend' / 'src' / 'render3d.ts').read_text(encoding='utf-8')
+    assert "leftForearm" in source
+    assert "rightForearm" in source
+    assert "leftHand" in source
+    assert "rightHand" in source
+    assert "leftFoot" in source
+    assert "rightFoot" in source
+    assert "grabb" in source
+    assert "pick" in source
+    assert "drop" in source
+    assert "umbrella" in source
+    assert "parcel" in source

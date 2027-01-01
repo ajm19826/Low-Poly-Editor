@@ -15,6 +15,7 @@ Local-first workspace for generating low-poly animated videos from prompts.
 - Secure VoicePack ZIP export/import with manifest validation and traversal protection
 - Procedural low-poly PNG scene frames and FFmpeg 1280x720 MP4 assembly
 - Procedural animated low-poly 3D preview
+- Phase 7 plan-driven Three.js/FFmpeg production: topic-to-script, varied environments, reusable rigs, camera directions, TTS dialogue, captions, procedural music, and vertical MP4 export
 
 ## Run
 

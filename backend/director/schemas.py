@@ -24,3 +24,7 @@ class ScenePlan(BaseModel):
     characters: list[CharacterDirection] = Field(default_factory=list)
     sound_effects: list[str] = Field(default_factory=list)
     transition: str = 'cut'
+    narration: str = ''
+    caption: str = ''
+    props: list[str] = Field(default_factory=list)
+    visual_metaphor: str = ''

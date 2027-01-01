@@ -1,0 +1,21 @@
+{
+  "name": "LOWPOLY AI original screenplay seeds",
+  "license": "Created for this repository",
+  "examples": [
+    {
+      "topic": "Why routines feel faster in familiar places",
+      "narration": "A familiar room can make memory shortcuts feel automatic. The detail is easy to miss until the routine changes.",
+      "storyboard": "wide room, medium close desk, close reaction"
+    },
+    {
+      "topic": "What a classroom notice board reveals",
+      "narration": "One small message can change the whole direction of a day. Watch how a simple announcement redirects every character.",
+      "storyboard": "wide classroom, medium notice board, close students"
+    },
+    {
+      "topic": "Why two friends take different routes home",
+      "narration": "The shortest route is not always the route that matches a person's priorities. One turn reveals a hidden tradeoff.",
+      "storyboard": "establishing street, tracking character, high-angle turn"
+    }
+  ]
+}

@@ -7,9 +7,9 @@ from backend.director.schemas import ScenePlan
 
 SYSTEM_PROMPT = """You are a local video production director. Return only valid JSON with keys title, characters, scenes.
 Characters are objects: character_id,name,description,voice_category,appearance.
-Scenes are objects: scene_id,duration,environment,lighting,camera,characters,sound_effects,transition.
+Scenes are objects: scene_id,duration,environment,lighting,camera,characters,sound_effects,transition,narration,caption.
 Camera: shot and movement. Character: character_id,position,rotation,action,expression,dialogue.
-No executable code. Keep dialogue original and duration appropriate."""
+No executable code. Create a completely original coherent short with 9-14 individual shots, each 2.1-4.3 seconds. Use one consistent primary narrator. Characters should not normally have dialogue. Every shot must show a meaningful action. Avoid repeated structure and keep narration synchronized."""
 
 
 def repair_json(text: str) -> dict:
@@ -30,6 +30,12 @@ def validate_plan(data: dict) -> dict:
 
 
 def generate_local_plan(prompt: str, title: str, model: str = 'llama3.2:1b', base_url: str = 'http://127.0.0.1:11434') -> dict:
+    try:
+        from backend.lowpoly_ai.local_engine import _read_config
+        config = _read_config()
+        model = config.get('ollama_model', model)
+    except Exception:
+        pass
     request_prompt = SYSTEM_PROMPT + '\n\nProject title: ' + title + '\nPrompt: ' + prompt
     payload = json.dumps({'model': model, 'prompt': request_prompt, 'stream': False, 'format': 'json'}).encode()
     request = urllib.request.Request(base_url.rstrip('/') + '/api/generate', data=payload, headers={'Content-Type': 'application/json'})
